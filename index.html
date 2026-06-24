@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembukuan — PT Megadaksa Bhumi Konsultan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;background:#f5f5f0;color:#1a1a1a}
+.topbar{background:#e05c1a;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.topbar-brand{display:flex;align-items:center;gap:12px}
+.topbar-logo{width:36px;height:36px;background:white;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.topbar-logo svg{width:24px;height:24px}
+.topbar-title{color:white;font-size:15px;font-weight:600;line-height:1.2}
+.topbar-sub{color:rgba(255,255,255,0.8);font-size:11px}
+.topbar-right{color:white;font-size:12px;display:flex;align-items:center;gap:6px}
+.nav{display:flex;background:white;border-bottom:1px solid #e0ddd6;padding:0 20px;gap:2px;position:sticky;top:56px;z-index:99;box-shadow:0 1px 4px rgba(0,0,0,0.06);overflow-x:auto}
+.nav-btn{padding:11px 14px;border:none;background:none;cursor:pointer;font-size:13px;color:#666;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px;transition:all 0.15s;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.nav-btn.active{color:#e05c1a;border-bottom-color:#e05c1a;font-weight:600}
+.nav-btn:hover:not(.active){color:#1a1a1a;background:#fafaf8}
+.page{display:none;padding:20px;max-width:1100px;margin:0 auto}
+.page.active{display:block}
+/* sub-tabs laporan */
+.sub-tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid #e8e5de;padding-bottom:0}
+.sub-tab{padding:9px 18px;border:none;background:none;cursor:pointer;font-size:13px;color:#888;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;display:flex;align-items:center;gap:6px;transition:all 0.15s}
+.sub-tab.active{color:#2a7a8c;border-bottom-color:#2a7a8c;font-weight:600}
+.sub-tab:hover:not(.active){color:#1a1a1a}
+.sub-page{display:none}.sub-page.active{display:block}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:20px}
+.metric{background:white;border-radius:10px;padding:14px 16px;border:1px solid #e8e5de;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.metric-label{font-size:11px;color:#888;margin-bottom:5px;display:flex;align-items:center;gap:4px}
+.metric-val{font-size:20px;font-weight:600}
+.metric-val.green{color:#0F6E56}.metric-val.orange{color:#e05c1a}.metric-val.red{color:#A32D2D}.metric-val.teal{color:#2a7a8c}
+/* layout */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+/* buttons */
+.btn-primary{background:#e05c1a;color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:500;transition:background 0.15s}
+.btn-primary:hover{background:#c44e14}
+.btn-teal{background:#2a7a8c;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:500}
+.btn-teal:hover{background:#236070}
+.btn-sec{background:white;border:1px solid #d0cdc6;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;color:#1a1a1a;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:all 0.15s}
+.btn-sec:hover{background:#f5f3ef}
+.btn-danger{background:#A32D2D;color:white;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-edit{background:#2a7a8c;color:white;border:none;border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:9px 12px;font-size:11px;font-weight:600;color:#888;border-bottom:1px solid #e8e5de;background:#f9f8f5;text-transform:uppercase;letter-spacing:0.04em}
+.tbl td{padding:9px 12px;border-bottom:1px solid #f0ede8;vertical-align:middle}
+.tbl tr:hover td{background:#faf8f5}
+.tbl tr:last-child td{border-bottom:none}
+.tbl-wrap{border:1px solid #e8e5de;border-radius:10px;overflow:hidden;background:white}
+/* badges */
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-in{background:#d4eef3;color:#0e4e5c}
+.badge-proj{background:#E1F5EE;color:#085041}
+.badge-op{background:#F1EFE8;color:#5F5E5A}
+.badge-tax{background:#FCEBEB;color:#791F1F}
+.badge-sdm{background:#EEEDFE;color:#3C3489}
+.badge-aktif{background:#d4eef3;color:#0e4e5c}
+.badge-selesai{background:#E1F5EE;color:#085041}
+.badge-pending{background:#FFF8E6;color:#7A5500}
+/* cards */
+.card{background:white;border:1px solid #e8e5de;border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+/* forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;color:#666;font-weight:600}
+input,select,textarea{border:1px solid #d0cdc6;border-radius:8px;padding:8px 11px;font-size:13px;color:#1a1a1a;background:white;width:100%;font-family:inherit;transition:border 0.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#e05c1a;box-shadow:0 0 0 3px rgba(224,92,26,0.12)}
+.radio-group{display:flex;gap:10px}
+.radio-opt{display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #d0cdc6;border-radius:8px;cursor:pointer;font-size:13px;flex:1;justify-content:center;font-weight:500;transition:all 0.15s;background:white}
+.radio-opt.sel-in{border-color:#2a7a8c;background:#d4eef3;color:#0e4e5c}
+.radio-opt.sel-out{border-color:#e05c1a;background:#fde8d8;color:#8a3200}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-bar select,.filter-bar input{width:auto;flex:1;min-width:120px}
+/* proyek card */
+.proj-card{background:white;border:1px solid #e8e5de;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.proj-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.proj-client{font-size:12px;color:#888}
+.proj-bar-wrap{background:#f0ede8;border-radius:4px;height:7px;margin:10px 0}
+.proj-bar{background:#e05c1a;border-radius:4px;height:7px;transition:width 0.5s}
+.proj-nums{display:flex;justify-content:space-between;font-size:11px;color:#888}
+/* keuntungan proyek card */
+.kp-card{background:white;border:1px solid #e8e5de;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.kp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.kp-name{font-size:14px;font-weight:600}
+.kp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kp-item{background:#f9f8f5;border-radius:8px;padding:10px 12px}
+.kp-item-label{font-size:11px;color:#888;margin-bottom:4px}
+.kp-item-val{font-size:15px;font-weight:600}
+.kp-bar-wrap{background:#f0ede8;border-radius:4px;height:6px;margin-top:6px}
+.kp-bar-profit{border-radius:4px;height:6px}
+/* summary akumulasi */
+.akum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.akum-card{background:white;border:1px solid #e8e5de;border-radius:10px;padding:16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.akum-label{font-size:11px;color:#888;margin-bottom:6px}
+.akum-val{font-size:20px;font-weight:700}
+/* laporan sum rows */
+.sum-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0ede8;font-size:13px}
+.sum-row:last-child{border-bottom:none;font-weight:600;font-size:14px;padding-top:12px}
+/* misc */
+.empty-state{text-align:center;padding:50px 20px;color:#aaa;font-size:13px}
+.toast{position:fixed;bottom:20px;right:20px;border-radius:10px;padding:13px 18px;font-size:13px;display:none;align-items:center;gap:9px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.18);z-index:9999;animation:slidein 0.3s ease}
+@keyframes slidein{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.success-box{background:#E9F7EF;border:1px solid #A9DFBF;border-radius:8px;padding:11px 14px;font-size:12px;color:#1E8449;display:flex;align-items:flex-start;gap:9px;margin-bottom:14px;line-height:1.6}
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:14px;padding:22px;max-width:560px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto}
+.modal-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+/* pagination */
+.pagination{display:flex;align-items:center;gap:8px;margin-top:12px;justify-content:flex-end;font-size:13px}
+.pag-btn{padding:5px 12px;border:1px solid #d0cdc6;border-radius:6px;background:white;cursor:pointer;font-size:12px}
+.pag-btn:hover{background:#f5f3ef}
+.pag-btn:disabled{opacity:0.4;cursor:default}
+/* pill info */
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;background:#f0ede8;color:#555}
+@media(max-width:700px){
+  .form-grid,.two-col,.three-col,.kp-grid,.akum-grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .nav-btn span{display:none}
+  .page{padding:12px}
+  .tbl th:nth-child(4),.tbl td:nth-child(4),.tbl th:nth-child(5),.tbl td:nth-child(5),.tbl th:nth-child(6),.tbl td:nth-child(6){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="13" y="2" width="6" height="10" rx="1" fill="#e05c1a"/>
+        <rect x="2" y="8" width="10" height="6" rx="1" fill="#2a7a8c"/>
+        <rect x="20" y="8" width="10" height="6" rx="1" fill="#2a7a8c"/>
+        <path d="M2 14 L16 24 L30 14" stroke="#2a7a8c" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <rect x="13" y="20" width="6" height="10" rx="1" fill="#e05c1a"/>
+      </svg>
+    </div>
+    <div>
+      <div class="topbar-title">PT Megadaksa Bhumi Konsultan</div>
+      <div class="topbar-sub">Sistem Pembukuan Internal</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <i class="ti ti-calendar"></i><span id="cur-period"></span>
+    <span id="save-indicator" style="margin-left:6px;font-size:11px;opacity:0.85"></span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPage('dashboard',this)"><i class="ti ti-dashboard"></i><span>Dashboard</span></button>
+  <button class="nav-btn" onclick="showPage('transaksi',this)"><i class="ti ti-arrows-exchange"></i><span>Transaksi</span></button>
+  <button class="nav-btn" onclick="showPage('proyek',this)"><i class="ti ti-building-community"></i><span>Proyek</span></button>
+  <button class="nav-btn" onclick="showPage('laporan',this)"><i class="ti ti-report-analytics"></i><span>Laporan</span></button>
+  <button class="nav-btn" onclick="showPage('backup',this)"><i class="ti ti-database"></i><span>Backup</span></button>
+</div>
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div id="page-dashboard" class="page active">
+  <div class="metrics" id="metrics"></div>
+  <div class="two-col">
+    <div>
+      <div class="section-head">
+        <span class="section-title"><i class="ti ti-clock" style="color:#2a7a8c"></i> Transaksi terbaru</span>
+        <button class="btn-sec btn-sm" onclick="showPage('transaksi',document.querySelectorAll('.nav-btn')[1])">Lihat semua</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl"><thead><tr><th>Tgl</th><th>Keterangan</th><th style="text-align:right">Jumlah</th></tr></thead>
+        <tbody id="recent-tbody"></tbody></table>
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><span class="section-title"><i class="ti ti-chart-pie" style="color:#e05c1a"></i> Pengeluaran per kategori bulan ini</span></div>
+      <div id="cat-summary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ TRANSAKSI ═══════════════════ -->
+<div id="page-transaksi" class="page">
+  <div class="card">
+    <div class="section-title" style="margin-bottom:14px"><i class="ti ti-plus-circle" style="color:#e05c1a"></i> Tambah transaksi baru</div>
+    <div style="margin-bottom:13px">
+      <div class="radio-group">
+        <div class="radio-opt sel-in" id="opt-in" onclick="setType('masuk')"><i class="ti ti-arrow-down-circle"></i> Uang Masuk</div>
+        <div class="radio-opt" id="opt-out" onclick="setType('keluar')"><i class="ti ti-arrow-up-circle"></i> Uang Keluar</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Tanggal</label><input type="date" id="f-tgl"></div>
+      <div class="form-group"><label>Jumlah (Rp)</label>
+        <input type="number" id="f-jml" placeholder="0" min="0" oninput="previewFmt('f-jml','fmt-preview')">
+        <span id="fmt-preview" style="font-size:11px;color:#2a7a8c;font-weight:500"></span>
+      </div>
+      <div class="form-group"><label>Kategori</label><select id="f-kat"><option value="">Pilih kategori...</option></select></div>
+      <div class="form-group"><label>Proyek terkait</label><select id="f-proj"><option value="">— Tidak terkait proyek —</option></select></div>
+      <div class="form-group full"><label>Keterangan</label><input type="text" id="f-ket" placeholder="Deskripsi singkat transaksi..." maxlength="200"></div>
+      <div class="form-group"><label>No. Referensi / Invoice</label><input type="text" id="f-ref" placeholder="INV-001, KWT-001, dll."></div>
+      <div class="form-group"><label>Metode Pembayaran</label>
+        <select id="f-metode"><option>Transfer bank</option><option>Tunai</option><option>Cek / Giro</option><option>Kartu kredit</option></select>
+      </div>
+    </div>
+    <div class="form-actions" style="margin-top:14px">
+      <button class="btn-sec" onclick="resetForm()"><i class="ti ti-x"></i> Reset</button>
+      <button class="btn-primary" onclick="addTrx()"><i class="ti ti-device-floppy"></i> Simpan Transaksi</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="section-title"><i class="ti ti-list" style="color:#2a7a8c"></i> Riwayat transaksi (<span id="trx-count">0</span> entri)</span>
+    <button class="btn-sec btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button>
+  </div>
+  <div class="filter-bar">
+    <select id="fil-type" onchange="renderTrxTable()"><option value="">Semua tipe</option><option value="masuk">Masuk</option><option value="keluar">Keluar</option></select>
+    <select id="fil-kat" onchange="renderTrxTable()"><option value="">Semua kategori</option></select>
+    <select id="fil-proj" onchange="renderTrxTable()"><option value="">Semua proyek</option></select>
+    <input type="month" id="fil-bln" onchange="renderTrxTable()" title="Filter bulan">
+    <input type="text" id="fil-cari" oninput="renderTrxTable()" placeholder="🔍 Cari...">
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Proyek</th><th>Ref</th><th>Metode</th><th style="text-align:right">Jumlah</th><th></th></tr></thead>
+      <tbody id="trx-tbody"></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- ═══════════════════ PROYEK ═══════════════════ -->
+<div id="page-proyek" class="page">
+  <div class="section-head">
+    <span class="section-title"><i class="ti ti-building-community" style="color:#2a7a8c"></i> Daftar proyek</span>
+    <button class="btn-primary" onclick="openProjModal()"><i class="ti ti-plus"></i> Tambah proyek</button>
+  </div>
+  <div id="proj-list"></div>
+</div>
+
+<!-- ═══════════════════ LAPORAN ═══════════════════ -->
+<div id="page-laporan" class="page">
+  <div class="section-head" style="margin-bottom:0">
+    <span class="section-title"><i class="ti ti-report-analytics" style="color:#2a7a8c"></i> Laporan Keuangan</span>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label style="font-size:12px;color:#888;white-space:nowrap">Periode:</label>
+      <select id="lap-bulan" onchange="renderLaporan();renderAnalisisProyek()" style="width:auto"></select>
+      <button class="btn-sec btn-sm" onclick="exportLaporanCSV()"><i class="ti ti-download"></i> Export</button>
+    </div>
+  </div>
+
+  <!-- Sub-tabs -->
+  <div class="sub-tabs" style="margin-top:16px">
+    <button class="sub-tab active" onclick="showSubTab('arus-kas',this)"><i class="ti ti-report-money"></i> Arus Kas & Laba Rugi</button>
+    <button class="sub-tab" onclick="showSubTab('analisis-proyek',this)"><i class="ti ti-chart-bar"></i> Keuntungan per Proyek</button>
+  </div>
+
+  <!-- Sub-tab: Arus Kas -->
+  <div class="sub-page active" id="sub-arus-kas">
+    <div id="laporan-content"></div>
+  </div>
+
+  <!-- Sub-tab: Analisis Proyek -->
+  <div class="sub-page" id="sub-analisis-proyek">
+    <!-- Akumulasi total semua proyek -->
+    <div class="akum-grid" id="akum-summary"></div>
+    <!-- Tabel ringkasan semua proyek -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-title" style="margin-bottom:14px"><i class="ti ti-table" style="color:#2a7a8c"></i> Ringkasan semua proyek</div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="akum-tabel">
+          <thead><tr>
+            <th>Proyek</th>
+            <th>Klien</th>
+            <th style="text-align:right">Modal awal</th>
+            <th style="text-align:right">Harga kontrak</th>
+            <th style="text-align:right">Terbayar</th>
+            <th style="text-align:right">Biaya aktual</th>
+            <th style="text-align:right">Keuntungan</th>
+            <th style="text-align:right">Margin</th>
+            <th>Status</th>
+          </tr></thead>
+          <tbody id="akum-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Detail per proyek -->
+    <div id="kp-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ BACKUP ═══════════════════ -->
+<div id="page-backup" class="page">
+  <div class="success-box"><i class="ti ti-device-floppy" style="font-size:18px;flex-shrink:0"></i>
+    <div><strong>Data tersimpan otomatis</strong> di browser ini. Backup rutin ke JSON agar tidak hilang saat browser di-reset.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card">
+      <div class="section-title" style="margin-bottom:11px;color:#e05c1a"><i class="ti ti-download"></i> Backup / Ekspor data</div>
+      <p style="font-size:13px;color:#666;margin-bottom:14px;line-height:1.7">Simpan semua data ke file JSON. Simpan di Google Drive sebagai cadangan.</p>
+      <button class="btn-primary" onclick="exportJSON()" style="width:100%;justify-content:center;margin-bottom:8px"><i class="ti ti-database-export"></i> Download backup (JSON)</button>
+      <button class="btn-sec" onclick="exportCSVAll()" style="width:100%;justify-content:center"><i class="ti ti-file-spreadsheet"></i> Export semua transaksi (CSV)</button>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:11px;color:#2a7a8c"><i class="ti ti-upload"></i> Pulihkan dari backup</div>
+      <p style="font-size:13px;color:#666;margin-bottom:14px;line-height:1.7">Pulihkan data dari file .json yang pernah kamu simpan sebelumnya.</p>
+      <label style="display:block;font-size:12px;color:#888;margin-bottom:8px;font-weight:600">Pilih file backup (.json)</label>
+      <input type="file" id="import-file" accept=".json" onchange="importJSON(this)" style="font-size:12px;width:100%">
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:11px"><i class="ti ti-chart-bar"></i> Statistik data</div>
+      <div id="stats-content"></div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:11px;color:#A32D2D"><i class="ti ti-alert-triangle"></i> Reset data</div>
+      <p style="font-size:13px;color:#666;margin-bottom:14px;line-height:1.7">Hapus semua data dan mulai dari awal. <strong>Pastikan sudah backup!</strong></p>
+      <button class="btn-danger" onclick="resetAll()" style="width:100%;padding:9px"><i class="ti ti-trash"></i> Hapus semua data</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
+
+<!-- ═══ MODAL: TAMBAH / EDIT TRANSAKSI ═══ -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-edit" style="color:#e05c1a"></i> <span id="edit-modal-title">Edit Transaksi</span></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Tanggal</label><input type="date" id="e-tgl"></div>
+      <div class="form-group"><label>Jumlah (Rp)</label><input type="number" id="e-jml"></div>
+      <div class="form-group"><label>Kategori</label><select id="e-kat"></select></div>
+      <div class="form-group"><label>Proyek</label><select id="e-proj"><option value="">— Tidak terkait —</option></select></div>
+      <div class="form-group full"><label>Keterangan</label><input type="text" id="e-ket"></div>
+      <div class="form-group"><label>No. Referensi</label><input type="text" id="e-ref"></div>
+      <div class="form-group"><label>Metode</label><select id="e-metode"><option>Transfer bank</option><option>Tunai</option><option>Cek / Giro</option><option>Kartu kredit</option></select></div>
+    </div>
+    <div class="form-actions" style="margin-top:14px">
+      <button class="btn-sec" onclick="closeModal('edit-modal')">Batal</button>
+      <button class="btn-primary" onclick="saveEdit()"><i class="ti ti-check"></i> Simpan perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: TAMBAH / EDIT PROYEK ═══ -->
+<div class="modal-overlay" id="proj-modal">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-building-community" style="color:#2a7a8c"></i> <span id="proj-modal-title">Tambah Proyek Baru</span></div>
+    <div class="form-grid">
+      <div class="form-group full"><label>Nama proyek *</label><input type="text" id="pm-nama" placeholder="Contoh: Studi Kelayakan Jalan Lingkar Timur..."></div>
+      <div class="form-group"><label>Nama klien / instansi *</label><input type="text" id="pm-klien" placeholder="PT / Dinas / Perorangan..."></div>
+      <div class="form-group"><label>Status</label>
+        <select id="pm-status"><option>Aktif</option><option>Selesai</option><option>Pending</option><option>Dibatalkan</option></select>
+      </div>
+      <div class="form-group"><label>Nilai kontrak / Harga proyek (Rp)</label>
+        <input type="number" id="pm-nilai" placeholder="0" oninput="previewFmt('pm-nilai','pm-nilai-prev')">
+        <span id="pm-nilai-prev" style="font-size:11px;color:#2a7a8c;font-weight:500"></span>
+      </div>
+      <div class="form-group"><label>Modal awal proyek (Rp)</label>
+        <input type="number" id="pm-modal" placeholder="0" oninput="previewFmt('pm-modal','pm-modal-prev')">
+        <span id="pm-modal-prev" style="font-size:11px;color:#e05c1a;font-weight:500"></span>
+        <span style="font-size:11px;color:#aaa">Biaya yang dikeluarkan untuk memulai proyek ini</span>
+      </div>
+      <div class="form-group"><label>No. Kontrak / SPK</label><input type="text" id="pm-nokontrak" placeholder="SPK-2026-001..."></div>
+      <div class="form-group"><label>Tanggal mulai</label><input type="date" id="pm-mulai"></div>
+      <div class="form-group"><label>Tanggal selesai (rencana)</label><input type="date" id="pm-selesai"></div>
+      <div class="form-group full"><label>Catatan</label><input type="text" id="pm-catatan" placeholder="Deskripsi atau catatan tambahan..."></div>
+    </div>
+    <div class="form-actions" style="margin-top:14px">
+      <button class="btn-sec" onclick="closeModal('proj-modal')">Batal</button>
+      <button class="btn-primary" onclick="saveProj()"><i class="ti ti-check"></i> <span id="proj-save-label">Simpan proyek</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const KAT_MASUK=['Invoice proyek','Uang muka (DP) klien','Pembayaran termin','Retensi cair','Bunga bank','Pendapatan lain-lain'];
+const KAT_KELUAR=['Gaji & honorarium','BPJS ketenagakerjaan','BPJS kesehatan','PPh 21','Biaya survey lapangan','Akomodasi & perjalanan dinas','Sewa alat / peralatan','Cetak dokumen teknis','Sewa kantor','Listrik & internet','ATK & perlengkapan','Langganan software','PPh Badan','PPN','Perizinan & sertifikasi','Marketing & tender','Entertainment klien','Pembelian aset / peralatan','Operasional lain-lain'];
+const ALL_KAT=[...KAT_MASUK,...KAT_KELUAR];
+
+let trxType='masuk';
+let transactions=[];
+let projects=[];
+let editingTrxId=null;
+let editingProjId=null;
+let currentPage=1;
+const PER_PAGE=20;
+
+// ─── STORAGE ───
+function loadData(){
+  try{
+    transactions=JSON.parse(localStorage.getItem('mbk_v2_transactions')||'[]');
+    projects=JSON.parse(localStorage.getItem('mbk_v2_projects')||'[]');
+  }catch(e){transactions=[];projects=[];}
+}
+function saveData(){
+  try{
+    localStorage.setItem('mbk_v2_transactions',JSON.stringify(transactions));
+    localStorage.setItem('mbk_v2_projects',JSON.stringify(projects));
+    const si=document.getElementById('save-indicator');
+    si.textContent='✓ Tersimpan';
+    setTimeout(()=>si.textContent='',2000);
+  }catch(e){showToast('Peringatan: penyimpanan penuh. Segera backup!','warn');}
+}
+
+// ─── HELPERS ───
+function fmt(n){return'Rp '+Math.round(n).toLocaleString('id-ID')}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function today(){return new Date().toISOString().slice(0,10)}
+function previewFmt(inputId,previewId){
+  const v=parseFloat(document.getElementById(inputId).value)||0;
+  document.getElementById(previewId).textContent=v>0?fmt(v):'';
+}
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.style.background={ok:'#0F6E56',warn:'#A32D2D',info:'#2a7a8c'}[type]||'#0F6E56';
+  document.getElementById('toast-msg').textContent=msg;
+  t.style.display='flex';
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.style.display='none',3200);
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  editingTrxId=null; editingProjId=null;
+}
+
+// ─── INIT ───
+function init(){
+  loadData();
+  const d=new Date();
+  document.getElementById('cur-period').textContent=d.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  document.getElementById('f-tgl').value=today();
+  document.getElementById('fil-bln').value=today().slice(0,7);
+  const lb=document.getElementById('lap-bulan');
+  for(let i=0;i<24;i++){
+    const dd=new Date(d.getFullYear(),d.getMonth()-i,1);
+    const v=dd.toISOString().slice(0,7);
+    const o=document.createElement('option');
+    o.value=v; o.textContent=dd.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+    lb.appendChild(o);
+  }
+  updateKatOptions(); updateProjOptions(); renderAll();
+}
+
+// ─── OPTIONS ───
+function updateKatOptions(){
+  const list=trxType==='masuk'?KAT_MASUK:KAT_KELUAR;
+  document.getElementById('f-kat').innerHTML='<option value="">Pilih kategori...</option>'+list.map(k=>`<option>${k}</option>`).join('');
+  document.getElementById('fil-kat').innerHTML='<option value="">Semua kategori</option>'+ALL_KAT.map(k=>`<option>${k}</option>`).join('');
+}
+function updateProjOptions(){
+  const opts='<option value="">— Tidak terkait proyek —</option>'+projects.map(p=>`<option>${p.nama}</option>`).join('');
+  document.getElementById('f-proj').innerHTML=opts;
+  document.getElementById('fil-proj').innerHTML='<option value="">Semua proyek</option>'+projects.map(p=>`<option>${p.nama}</option>`).join('');
+}
+
+// ─── TRANSAKSI ───
+function setType(t){
+  trxType=t;
+  document.getElementById('opt-in').className='radio-opt'+(t==='masuk'?' sel-in':'');
+  document.getElementById('opt-out').className='radio-opt'+(t==='keluar'?' sel-out':'');
+  updateKatOptions();
+}
+function resetForm(){
+  ['f-jml','f-ket','f-ref'].forEach(id=>document.getElementById(id).value='');
+  ['f-kat','f-proj'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.getElementById('f-tgl').value=today();
+  document.getElementById('f-metode').selectedIndex=0;
+  document.getElementById('fmt-preview').textContent='';
+  setType('masuk');
+}
+function addTrx(){
+  const tgl=document.getElementById('f-tgl').value;
+  const jml=parseFloat(document.getElementById('f-jml').value);
+  const kat=document.getElementById('f-kat').value;
+  const ket=document.getElementById('f-ket').value.trim();
+  if(!tgl){showToast('Tanggal wajib diisi.','warn');return;}
+  if(!jml||jml<=0){showToast('Jumlah harus lebih dari 0.','warn');return;}
+  if(!kat){showToast('Pilih kategori.','warn');return;}
+  if(!ket){showToast('Keterangan wajib diisi.','warn');return;}
+  transactions.unshift({id:Date.now(),tgl,tipe:trxType,kat,jml,ket,
+    ref:document.getElementById('f-ref').value.trim(),
+    proj:document.getElementById('f-proj').value,
+    metode:document.getElementById('f-metode').value,
+    created:new Date().toISOString()});
+  saveData(); resetForm(); showToast('Transaksi disimpan!'); currentPage=1; renderAll();
+}
+function deleteTrx(id){
+  if(!confirm('Hapus transaksi ini?'))return;
+  transactions=transactions.filter(t=>t.id!==id);
+  saveData(); renderAll(); showToast('Transaksi dihapus.','info');
+}
+function openEditTrx(id){
+  const t=transactions.find(x=>x.id===id); if(!t)return;
+  editingTrxId=id;
+  const list=t.tipe==='masuk'?KAT_MASUK:KAT_KELUAR;
+  document.getElementById('e-kat').innerHTML=list.map(k=>`<option${k===t.kat?' selected':''}>${k}</option>`).join('');
+  document.getElementById('e-proj').innerHTML='<option value="">— Tidak terkait —</option>'+projects.map(p=>`<option${p.nama===t.proj?' selected':''}>${p.nama}</option>`).join('');
+  document.getElementById('e-tgl').value=t.tgl;
+  document.getElementById('e-jml').value=t.jml;
+  document.getElementById('e-ket').value=t.ket;
+  document.getElementById('e-ref').value=t.ref||'';
+  document.getElementById('e-metode').value=t.metode||'Transfer bank';
+  document.getElementById('edit-modal').classList.add('open');
+}
+function saveEdit(){
+  if(!editingTrxId)return;
+  const idx=transactions.findIndex(x=>x.id===editingTrxId); if(idx<0)return;
+  const jml=parseFloat(document.getElementById('e-jml').value);
+  const ket=document.getElementById('e-ket').value.trim();
+  if(!jml||jml<=0){showToast('Jumlah harus lebih dari 0.','warn');return;}
+  if(!ket){showToast('Keterangan wajib diisi.','warn');return;}
+  transactions[idx]={...transactions[idx],
+    tgl:document.getElementById('e-tgl').value, jml, ket,
+    kat:document.getElementById('e-kat').value,
+    proj:document.getElementById('e-proj').value,
+    ref:document.getElementById('e-ref').value,
+    metode:document.getElementById('e-metode').value,
+    updated:new Date().toISOString()};
+  saveData(); closeModal('edit-modal'); renderAll(); showToast('Transaksi diperbarui!');
+}
+
+// ─── PROYEK ───
+function openProjModal(id){
+  editingProjId=id||null;
+  const isEdit=!!id;
+  document.getElementById('proj-modal-title').textContent=isEdit?'Edit Proyek':'Tambah Proyek Baru';
+  document.getElementById('proj-save-label').textContent=isEdit?'Simpan perubahan':'Simpan proyek';
+  const flds=['pm-nama','pm-klien','pm-nilai','pm-modal','pm-nokontrak','pm-mulai','pm-selesai','pm-catatan'];
+  flds.forEach(f=>document.getElementById(f).value='');
+  ['pm-nilai-prev','pm-modal-prev'].forEach(id=>document.getElementById(id).textContent='');
+  document.getElementById('pm-status').selectedIndex=0;
+  if(isEdit){
+    const p=projects.find(x=>x.id===id); if(!p)return;
+    document.getElementById('pm-nama').value=p.nama;
+    document.getElementById('pm-klien').value=p.klien;
+    document.getElementById('pm-nilai').value=p.nilai||'';
+    document.getElementById('pm-modal').value=p.modal||'';
+    document.getElementById('pm-nokontrak').value=p.nokontrak||'';
+    document.getElementById('pm-mulai').value=p.mulai||'';
+    document.getElementById('pm-selesai').value=p.selesai||'';
+    document.getElementById('pm-catatan').value=p.catatan||'';
+    document.getElementById('pm-status').value=p.status||'Aktif';
+    if(p.nilai) document.getElementById('pm-nilai-prev').textContent=fmt(p.nilai);
+    if(p.modal) document.getElementById('pm-modal-prev').textContent=fmt(p.modal);
+  }
+  document.getElementById('proj-modal').classList.add('open');
+}
+function saveProj(){
+  const nama=document.getElementById('pm-nama').value.trim();
+  const klien=document.getElementById('pm-klien').value.trim();
+  if(!nama){showToast('Nama proyek wajib diisi.','warn');return;}
+  if(!klien){showToast('Nama klien wajib diisi.','warn');return;}
+  const data={
+    nama, klien,
+    nilai:parseFloat(document.getElementById('pm-nilai').value)||0,
+    modal:parseFloat(document.getElementById('pm-modal').value)||0,
+    status:document.getElementById('pm-status').value,
+    nokontrak:document.getElementById('pm-nokontrak').value.trim(),
+    mulai:document.getElementById('pm-mulai').value,
+    selesai:document.getElementById('pm-selesai').value,
+    catatan:document.getElementById('pm-catatan').value.trim(),
+  };
+  if(editingProjId){
+    const idx=projects.findIndex(x=>x.id===editingProjId);
+    if(idx>=0) projects[idx]={...projects[idx],...data,updated:new Date().toISOString()};
+    showToast('Proyek diperbarui!');
+  } else {
+    projects.push({id:Date.now(),...data,created:new Date().toISOString()});
+    showToast('Proyek ditambahkan!');
+  }
+  saveData(); closeModal('proj-modal'); updateProjOptions(); renderAll();
+}
+function deleteProj(id){
+  if(!confirm('Hapus proyek ini? Transaksi terkait tidak ikut terhapus.'))return;
+  projects=projects.filter(p=>p.id!==id);
+  saveData(); updateProjOptions(); renderAll(); showToast('Proyek dihapus.','info');
+}
+
+// ─── FILTER ───
+function getFiltered(){
+  const tipe=document.getElementById('fil-type').value;
+  const kat=document.getElementById('fil-kat').value;
+  const bln=document.getElementById('fil-bln').value;
+  const cari=document.getElementById('fil-cari').value.toLowerCase();
+  const proj=document.getElementById('fil-proj').value;
+  return transactions.filter(t=>{
+    if(tipe&&t.tipe!==tipe)return false;
+    if(kat&&t.kat!==kat)return false;
+    if(bln&&!t.tgl.startsWith(bln))return false;
+    if(proj&&t.proj!==proj)return false;
+    if(cari&&!t.ket.toLowerCase().includes(cari)&&!t.kat.toLowerCase().includes(cari)&&!(t.ref||'').toLowerCase().includes(cari))return false;
+    return true;
+  });
+}
+
+// ─── RENDER ALL ───
+function renderAll(){
+  renderMetrics(); renderRecent(); renderCatSummary();
+  renderTrxTable(); renderProjList(); renderLaporan();
+  renderAnalisisProyek(); renderStats();
+}
+
+function renderMetrics(){
+  const bln=today().slice(0,7);
+  const bt=transactions.filter(t=>t.tgl.startsWith(bln));
+  const masuk=bt.filter(t=>t.tipe==='masuk').reduce((a,t)=>a+t.jml,0);
+  const keluar=bt.filter(t=>t.tipe==='keluar').reduce((a,t)=>a+t.jml,0);
+  const saldo=masuk-keluar;
+  const pa=projects.filter(p=>p.status==='Aktif').length;
+  const allM=transactions.filter(t=>t.tipe==='masuk').reduce((a,t)=>a+t.jml,0);
+  const allK=transactions.filter(t=>t.tipe==='keluar').reduce((a,t)=>a+t.jml,0);
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="metric-label"><i class="ti ti-arrow-down-circle"></i> Pendapatan bulan ini</div><div class="metric-val green">${fmt(masuk)}</div></div>
+    <div class="metric"><div class="metric-label"><i class="ti ti-arrow-up-circle"></i> Pengeluaran bulan ini</div><div class="metric-val orange">${fmt(keluar)}</div></div>
+    <div class="metric"><div class="metric-label"><i class="ti ti-wallet"></i> Saldo bersih bulan ini</div><div class="metric-val ${saldo>=0?'teal':'red'}">${fmt(saldo)}</div></div>
+    <div class="metric"><div class="metric-label"><i class="ti ti-building-community"></i> Proyek aktif</div><div class="metric-val teal">${pa} proyek</div></div>
+    <div class="metric"><div class="metric-label"><i class="ti ti-trending-up"></i> Total pemasukan all-time</div><div class="metric-val green">${fmt(allM)}</div></div>
+    <div class="metric"><div class="metric-label"><i class="ti ti-trending-down"></i> Total pengeluaran all-time</div><div class="metric-val orange">${fmt(allK)}</div></div>`;
+}
+
+function renderRecent(){
+  const r=transactions.slice(0,8);
+  const tb=document.getElementById('recent-tbody');
+  if(!r.length){tb.innerHTML='<tr><td colspan="3" style="text-align:center;padding:30px;color:#aaa">Belum ada transaksi</td></tr>';return;}
+  tb.innerHTML=r.map(t=>`<tr>
+    <td style="color:#888;font-size:12px;white-space:nowrap">${t.tgl}</td>
+    <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${t.ket}">${t.ket}</td>
+    <td style="text-align:right;font-weight:600;white-space:nowrap;color:${t.tipe==='masuk'?'#0F6E56':'#A32D2D'}">${t.tipe==='masuk'?'+':'-'}${fmt(t.jml)}</td>
+  </tr>`).join('');
+}
+
+function renderCatSummary(){
+  const bln=today().slice(0,7);
+  const byK={};
+  transactions.filter(t=>t.tipe==='keluar'&&t.tgl.startsWith(bln)).forEach(t=>{byK[t.kat]=(byK[t.kat]||0)+t.jml});
+  const s=Object.entries(byK).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  const tot=s.reduce((a,e)=>a+e[1],0)||1;
+  const el=document.getElementById('cat-summary');
+  if(!s.length){el.innerHTML='<div class="empty-state" style="padding:20px 10px">Belum ada pengeluaran bulan ini</div>';return;}
+  el.innerHTML=s.map(([k,v])=>`<div style="margin-bottom:11px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+      <span style="color:#555">${k}</span><span style="font-weight:600">${fmt(v)}</span>
+    </div>
+    <div style="background:#f0ede8;border-radius:4px;height:5px">
+      <div style="width:${Math.round(v/tot*100)}%;background:#e05c1a;height:5px;border-radius:4px"></div>
+    </div>
+  </div>`).join('');
+}
+
+function renderTrxTable(){
+  const list=getFiltered();
+  const pages=Math.ceil(list.length/PER_PAGE)||1;
+  if(currentPage>pages)currentPage=pages;
+  const slice=list.slice((currentPage-1)*PER_PAGE,currentPage*PER_PAGE);
+  document.getElementById('trx-count').textContent=list.length;
+  const tb=document.getElementById('trx-tbody');
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:40px;color:#aaa">Tidak ada data yang cocok</td></tr>';
+    document.getElementById('pagination').innerHTML='';return;
+  }
+  const kb=k=>{
+    if(KAT_MASUK.includes(k))return'badge-in';
+    if(['Gaji & honorarium','BPJS ketenagakerjaan','BPJS kesehatan','PPh 21'].includes(k))return'badge-sdm';
+    if(['PPh Badan','PPN','Perizinan & sertifikasi'].includes(k))return'badge-tax';
+    if(['Biaya survey lapangan','Akomodasi & perjalanan dinas','Sewa alat / peralatan','Cetak dokumen teknis'].includes(k))return'badge-proj';
+    return'badge-op';
+  };
+  tb.innerHTML=slice.map(t=>`<tr>
+    <td style="white-space:nowrap;font-size:12px;color:#888">${t.tgl}</td>
+    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${t.ket}">${t.ket}</td>
+    <td><span class="badge ${kb(t.kat)}">${t.kat}</span></td>
+    <td style="font-size:12px;color:#888;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.proj?t.proj.slice(0,18)+(t.proj.length>18?'…':''):'-'}</td>
+    <td style="font-size:12px;color:#888">${t.ref||'-'}</td>
+    <td style="font-size:12px;color:#888">${t.metode||'-'}</td>
+    <td style="text-align:right;font-weight:600;white-space:nowrap;color:${t.tipe==='masuk'?'#0F6E56':'#A32D2D'}">${t.tipe==='masuk'?'+':'-'}${fmt(t.jml)}</td>
+    <td style="white-space:nowrap">
+      <button class="btn-edit btn-sm" onclick="openEditTrx(${t.id})" style="padding:4px 8px;margin-right:4px" title="Edit"><i class="ti ti-edit"></i></button>
+      <button class="btn-danger btn-sm" onclick="deleteTrx(${t.id})" title="Hapus"><i class="ti ti-trash"></i></button>
+    </td>
+  </tr>`).join('');
+  const pg=document.getElementById('pagination');
+  if(pages<=1){pg.innerHTML='';return;}
+  pg.innerHTML=`<span style="color:#888">Hal. ${currentPage} / ${pages}</span>
+    <button class="pag-btn" onclick="changePage(-1)" ${currentPage<=1?'disabled':''}>← Prev</button>
+    <button class="pag-btn" onclick="changePage(1)" ${currentPage>=pages?'disabled':''}>Next →</button>`;
+}
+function changePage(dir){currentPage+=dir;renderTrxTable();}
+
+function renderProjList(){
+  const el=document.getElementById('proj-list');
+  if(!projects.length){
+    el.innerHTML='<div class="empty-state"><i class="ti ti-building-community" style="font-size:40px;display:block;margin-bottom:10px;color:#ccc"></i>Belum ada proyek. Klik "Tambah Proyek".</div>';return;
+  }
+  const sc={'Aktif':'badge-aktif','Selesai':'badge-selesai','Pending':'badge-pending','Dibatalkan':'badge-op'};
+  el.innerHTML=projects.map(p=>{
+    const trMasuk=transactions.filter(t=>t.proj===p.nama&&t.tipe==='masuk').reduce((a,t)=>a+t.jml,0);
+    const biayaAktual=transactions.filter(t=>t.proj===p.nama&&t.tipe==='keluar').reduce((a,t)=>a+t.jml,0);
+    const modal=p.modal||0;
+    const nilai=p.nilai||0;
+    const totalBiaya=modal+biayaAktual;
+    const keuntungan=trMasuk-totalBiaya;
+    const sisa=nilai-trMasuk;
+    const prog=nilai?Math.min(100,Math.round(trMasuk/nilai*100)):0;
+    return`<div class="proj-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+        <div style="flex:1">
+          <div class="proj-name">${p.nama}</div>
+          <div class="proj-client">${p.klien}${p.nokontrak?' &nbsp;|&nbsp; <span class="pill">${p.nokontrak}</span>':''}</div>
+          ${p.catatan?`<div style="font-size:12px;color:#aaa;margin-top:3px">${p.catatan}</div>`:''}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+          <span class="badge ${sc[p.status]||'badge-op'}">${p.status}</span>
+          <button class="btn-edit btn-sm" onclick="openProjModal(${p.id})" title="Edit proyek"><i class="ti ti-edit"></i></button>
+          <button class="btn-danger btn-sm" onclick="deleteProj(${p.id})" title="Hapus"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0;font-size:12px">
+        <div><div style="color:#888;margin-bottom:2px">Nilai kontrak</div><div style="font-weight:600">${fmt(nilai)}</div></div>
+        <div><div style="color:#888;margin-bottom:2px">Modal awal</div><div style="font-weight:600;color:#e05c1a">${fmt(modal)}</div></div>
+        <div><div style="color:#888;margin-bottom:2px">Terbayar klien</div><div style="font-weight:600;color:#0F6E56">${fmt(trMasuk)}</div></div>
+        <div><div style="color:#888;margin-bottom:2px">Sisa tagih</div><div style="font-weight:600;color:#2a7a8c">${fmt(Math.max(0,sisa))}</div></div>
+        <div><div style="color:#888;margin-bottom:2px">Keuntungan</div><div style="font-weight:600;color:${keuntungan>=0?'#0F6E56':'#A32D2D'}">${keuntungan>=0?'+':''}${fmt(keuntungan)}</div></div>
+      </div>
+      <div class="proj-bar-wrap"><div class="proj-bar" style="width:${prog}%"></div></div>
+      <div class="proj-nums"><span>${prog}% nilai kontrak telah diterima</span><span>${p.mulai||'—'} s/d ${p.selesai||'—'}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderLaporan(){
+  const bln=document.getElementById('lap-bulan').value||today().slice(0,7);
+  const bt=transactions.filter(t=>t.tgl.startsWith(bln));
+  const masuk=bt.filter(t=>t.tipe==='masuk');
+  const keluar=bt.filter(t=>t.tipe==='keluar');
+  const totM=masuk.reduce((a,t)=>a+t.jml,0);
+  const totK=keluar.reduce((a,t)=>a+t.jml,0);
+  const laba=totM-totK;
+  const byKK={};keluar.forEach(t=>{byKK[t.kat]=(byKK[t.kat]||0)+t.jml});
+  const byKM={};masuk.forEach(t=>{byKM[t.kat]=(byKM[t.kat]||0)+t.jml});
+  const byProj={};bt.forEach(t=>{if(t.proj){if(!byProj[t.proj])byProj[t.proj]={masuk:0,keluar:0};byProj[t.proj][t.tipe]+=t.jml;}});
+  const label=new Date(bln+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const rows=(obj,col)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div class="sum-row"><span style="padding-left:12px;color:#555">${k}</span><span style="color:${col}">${fmt(v)}</span></div>`).join('')||'<div style="color:#aaa;font-size:13px;padding:8px 0">Tidak ada data</div>';
+  document.getElementById('laporan-content').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+      <div class="card">
+        <div class="section-title" style="margin-bottom:11px;color:#0F6E56"><i class="ti ti-arrow-down-circle"></i> Pendapatan — ${label}</div>
+        ${rows(byKM,'#0F6E56')}
+        <div class="sum-row" style="margin-top:8px;border-top:2px solid #e8e5de"><span style="font-weight:600">Total Pendapatan</span><span style="font-weight:600;color:#0F6E56">${fmt(totM)}</span></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:11px;color:#A32D2D"><i class="ti ti-arrow-up-circle"></i> Pengeluaran — ${label}</div>
+        ${rows(byKK,'#A32D2D')}
+        <div class="sum-row" style="margin-top:8px;border-top:2px solid #e8e5de"><span style="font-weight:600">Total Pengeluaran</span><span style="font-weight:600;color:#A32D2D">${fmt(totK)}</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="section-title" style="margin-bottom:13px"><i class="ti ti-scale"></i> Ringkasan Laba / Rugi — ${label}</div>
+      <div class="sum-row"><span>Total pendapatan</span><span style="color:#0F6E56">${fmt(totM)}</span></div>
+      <div class="sum-row"><span>Total pengeluaran</span><span style="color:#A32D2D">(${fmt(totK)})</span></div>
+      <div class="sum-row" style="border-top:2px solid #e8e5de;padding-top:13px;font-size:15px">
+        <span>${laba>=0?'💚 Laba Bersih':'🔴 Rugi Bersih'}</span>
+        <span style="color:${laba>=0?'#0F6E56':'#A32D2D'};font-size:18px">${laba<0?'-':''}${fmt(Math.abs(laba))}</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:13px"><i class="ti ti-building-community" style="color:#2a7a8c"></i> Transaksi per Proyek — ${label}</div>
+      ${Object.entries(byProj).map(([k,v])=>`<div class="sum-row">
+        <span style="padding-left:12px;color:#555">${k}</span>
+        <span><span style="color:#0F6E56;margin-right:12px">+${fmt(v.masuk)}</span><span style="color:#A32D2D">-${fmt(v.keluar)}</span></span>
+      </div>`).join('')||'<div style="color:#aaa;font-size:13px;padding:8px 0">Tidak ada transaksi per proyek</div>'}
+    </div>`;
+}
+
+// ─── ANALISIS PROYEK (tab baru) ───
+function renderAnalisisProyek(){
+  if(!projects.length){
+    document.getElementById('akum-summary').innerHTML='';
+    document.getElementById('akum-tbody').innerHTML='<tr><td colspan="9" style="text-align:center;padding:30px;color:#aaa">Belum ada data proyek</td></tr>';
+    document.getElementById('kp-list').innerHTML='';
+    return;
+  }
+
+  // hitung per proyek
+  const data=projects.map(p=>{
+    const terbayar=transactions.filter(t=>t.proj===p.nama&&t.tipe==='masuk').reduce((a,t)=>a+t.jml,0);
+    const biayaAktual=transactions.filter(t=>t.proj===p.nama&&t.tipe==='keluar').reduce((a,t)=>a+t.jml,0);
+    const modal=p.modal||0;
+    const nilai=p.nilai||0;
+    const totalBiaya=modal+biayaAktual;
+    const keuntungan=terbayar-totalBiaya;
+    const margin=terbayar?Math.round(keuntungan/terbayar*100):0;
+    return{p,terbayar,biayaAktual,modal,nilai,totalBiaya,keuntungan,margin};
+  });
+
+  // AKUMULASI TOTAL
+  const totModal=data.reduce((a,d)=>a+d.modal,0);
+  const totNilai=data.reduce((a,d)=>a+d.nilai,0);
+  const totTerbayar=data.reduce((a,d)=>a+d.terbayar,0);
+  const totBiayaAktual=data.reduce((a,d)=>a+d.biayaAktual,0);
+  const totTotalBiaya=data.reduce((a,d)=>a+d.totalBiaya,0);
+  const totKeuntungan=data.reduce((a,d)=>a+d.keuntungan,0);
+  const totMargin=totTerbayar?Math.round(totKeuntungan/totTerbayar*100):0;
+
+  document.getElementById('akum-summary').innerHTML=`
+    <div class="akum-card">
+      <div class="akum-label"><i class="ti ti-coin"></i> Total modal awal (semua proyek)</div>
+      <div class="akum-val" style="color:#e05c1a">${fmt(totModal)}</div>
+    </div>
+    <div class="akum-card">
+      <div class="akum-label"><i class="ti ti-file-invoice"></i> Total nilai kontrak (semua proyek)</div>
+      <div class="akum-val" style="color:#2a7a8c">${fmt(totNilai)}</div>
+    </div>
+    <div class="akum-card">
+      <div class="akum-label"><i class="ti ti-cash"></i> Total terbayar klien (semua proyek)</div>
+      <div class="akum-val" style="color:#0F6E56">${fmt(totTerbayar)}</div>
+    </div>
+    <div class="akum-card">
+      <div class="akum-label"><i class="ti ti-receipt"></i> Total biaya aktual (semua proyek)</div>
+      <div class="akum-val" style="color:#A32D2D">${fmt(totBiayaAktual)}</div>
+    </div>
+    <div class="akum-card">
+      <div class="akum-label"><i class="ti ti-calculator"></i> Total biaya (modal + aktual)</div>
+      <div class="akum-val" style="color:#666">${fmt(totTotalBiaya)}</div>
+    </div>
+    <div class="akum-card" style="border:2px solid ${totKeuntungan>=0?'#0F6E56':'#A32D2D'}">
+      <div class="akum-label"><i class="ti ti-trending-up"></i> Total keuntungan bersih (semua proyek)</div>
+      <div class="akum-val" style="color:${totKeuntungan>=0?'#0F6E56':'#A32D2D'}">${totKeuntungan>=0?'+':''}${fmt(totKeuntungan)}</div>
+      <div style="font-size:11px;color:#888;margin-top:4px">Margin rata-rata: ${totMargin}%</div>
+    </div>`;
+
+  // TABEL RINGKASAN
+  const sc={'Aktif':'badge-aktif','Selesai':'badge-selesai','Pending':'badge-pending','Dibatalkan':'badge-op'};
+  document.getElementById('akum-tbody').innerHTML=data.map(({p,terbayar,biayaAktual,modal,nilai,totalBiaya,keuntungan,margin})=>`<tr>
+    <td style="font-weight:500">${p.nama}</td>
+    <td style="font-size:12px;color:#888">${p.klien}</td>
+    <td style="text-align:right;color:#e05c1a;font-weight:500">${fmt(modal)}</td>
+    <td style="text-align:right;color:#2a7a8c;font-weight:500">${fmt(nilai)}</td>
+    <td style="text-align:right;color:#0F6E56;font-weight:500">${fmt(terbayar)}</td>
+    <td style="text-align:right;color:#A32D2D;font-weight:500">${fmt(biayaAktual)}</td>
+    <td style="text-align:right;font-weight:700;color:${keuntungan>=0?'#0F6E56':'#A32D2D'}">${keuntungan>=0?'+':''}${fmt(keuntungan)}</td>
+    <td style="text-align:right;font-weight:600;color:${margin>=0?'#0F6E56':'#A32D2D'}">${margin}%</td>
+    <td><span class="badge ${sc[p.status]||'badge-op'}">${p.status}</span></td>
+  </tr>`).join('')+`<tr style="background:#f9f8f5;font-weight:700">
+    <td colspan="2" style="font-weight:700">TOTAL AKUMULASI</td>
+    <td style="text-align:right;color:#e05c1a">${fmt(totModal)}</td>
+    <td style="text-align:right;color:#2a7a8c">${fmt(totNilai)}</td>
+    <td style="text-align:right;color:#0F6E56">${fmt(totTerbayar)}</td>
+    <td style="text-align:right;color:#A32D2D">${fmt(totBiayaAktual)}</td>
+    <td style="text-align:right;color:${totKeuntungan>=0?'#0F6E56':'#A32D2D'}">${totKeuntungan>=0?'+':''}${fmt(totKeuntungan)}</td>
+    <td style="text-align:right;color:${totMargin>=0?'#0F6E56':'#A32D2D'}">${totMargin}%</td>
+    <td></td>
+  </tr>`;
+
+  // DETAIL PER PROYEK (card individual)
+  document.getElementById('kp-list').innerHTML=`
+    <div class="section-title" style="margin-bottom:12px;margin-top:4px"><i class="ti ti-list-details" style="color:#2a7a8c"></i> Detail per proyek</div>
+    ${data.map(({p,terbayar,biayaAktual,modal,nilai,totalBiaya,keuntungan,margin})=>{
+      const progPembayaran=nilai?Math.min(100,Math.round(terbayar/nilai*100)):0;
+      const profitBar=totalBiaya>0?Math.min(100,Math.max(0,Math.round(keuntungan/totalBiaya*100))):0;
+      return`<div class="kp-card">
+        <div class="kp-header">
+          <div>
+            <div class="kp-name">${p.nama}</div>
+            <div style="font-size:12px;color:#888">${p.klien}${p.nokontrak?' · '+p.nokontrak:''}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="badge ${sc[p.status]||'badge-op'}">${p.status}</span>
+            <span style="font-size:13px;font-weight:700;color:${keuntungan>=0?'#0F6E56':'#A32D2D'}">${keuntungan>=0?'+':''}${fmt(keuntungan)}</span>
+            <span style="font-size:11px;color:#888">(${margin}%)</span>
+          </div>
+        </div>
+        <div class="kp-grid">
+          <div class="kp-item">
+            <div class="kp-item-label">Modal awal</div>
+            <div class="kp-item-val" style="color:#e05c1a">${fmt(modal)}</div>
+            <div style="font-size:11px;color:#aaa;margin-top:2px">Diinput manual</div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-item-label">Biaya aktual (dari transaksi)</div>
+            <div class="kp-item-val" style="color:#A32D2D">${fmt(biayaAktual)}</div>
+            <div style="font-size:11px;color:#aaa;margin-top:2px">Total pengeluaran proyek</div>
+          </div>
+          <div class="kp-item">
+            <div class="kp-item-label">Total biaya (modal + aktual)</div>
+            <div class="kp-item-val" style="color:#666">${fmt(totalBiaya)}</div>
+            <div style="font-size:11px;color:#aaa;margin-top:2px">Basis hitung keuntungan</div>
+          </div>
+          <div class="kp-item" style="background:${keuntungan>=0?'#E9F7EF':'#FCEBEB'}">
+            <div class="kp-item-label">Keuntungan bersih</div>
+            <div class="kp-item-val" style="color:${keuntungan>=0?'#0F6E56':'#A32D2D'}">${keuntungan>=0?'+':''}${fmt(keuntungan)}</div>
+            <div style="font-size:11px;color:#888;margin-top:2px">Margin: ${margin}%</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#888;margin-bottom:4px">Progress pembayaran klien: ${progPembayaran}% dari nilai kontrak ${fmt(nilai)}</div>
+        <div class="proj-bar-wrap"><div class="proj-bar" style="width:${progPembayaran}%"></div></div>
+        <div style="font-size:11px;color:#888;margin-top:6px;margin-bottom:4px">Profitabilitas (keuntungan / total biaya): ${profitBar}%</div>
+        <div class="kp-bar-wrap"><div class="kp-bar-profit" style="width:${profitBar}%;background:${keuntungan>=0?'#0F6E56':'#A32D2D'}"></div></div>
+      </div>`;
+    }).join('')}`;
+}
+
+// ─── SUB TABS ───
+function showSubTab(id,btn){
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.sub-page').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sub-'+id).classList.add('active');
+  if(id==='analisis-proyek')renderAnalisisProyek();
+}
+
+// ─── STATS ───
+function renderStats(){
+  const el=document.getElementById('stats-content'); if(!el)return;
+  const totM=transactions.filter(t=>t.tipe==='masuk').reduce((a,t)=>a+t.jml,0);
+  const totK=transactions.filter(t=>t.tipe==='keluar').reduce((a,t)=>a+t.jml,0);
+  const sz=(JSON.stringify({transactions,projects}).length/1024).toFixed(1);
+  const lb=localStorage.getItem('mbk_last_backup')||'Belum pernah';
+  el.innerHTML=`
+    <div class="sum-row"><span style="color:#666">Total transaksi</span><span style="font-weight:600">${transactions.length} entri</span></div>
+    <div class="sum-row"><span style="color:#666">Total proyek</span><span style="font-weight:600">${projects.length} proyek</span></div>
+    <div class="sum-row"><span style="color:#666">Pemasukan all-time</span><span style="font-weight:600;color:#0F6E56">${fmt(totM)}</span></div>
+    <div class="sum-row"><span style="color:#666">Pengeluaran all-time</span><span style="font-weight:600;color:#A32D2D">${fmt(totK)}</span></div>
+    <div class="sum-row"><span style="color:#666">Ukuran data</span><span style="font-weight:600">${sz} KB</span></div>
+    <div class="sum-row"><span style="color:#666">Backup terakhir</span><span style="font-weight:600">${lb}</span></div>`;
+}
+
+// ─── BACKUP / EXPORT ───
+function exportJSON(){
+  const data={versi:'3.0',perusahaan:'PT Megadaksa Bhumi Konsultan',tanggalBackup:new Date().toISOString(),transactions,projects};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`backup-megadaksa-${today().replace(/-/g,'')}.json`;a.click();
+  localStorage.setItem('mbk_last_backup',new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}));
+  renderStats(); showToast('Backup berhasil didownload!');
+}
+function exportCSV(){
+  const list=getFiltered();
+  if(!list.length){showToast('Tidak ada data.','warn');return;}
+  dlCSV(list,'transaksi-filter-megadaksa');
+}
+function exportCSVAll(){
+  if(!transactions.length){showToast('Belum ada transaksi.','warn');return;}
+  dlCSV(transactions,`semua-transaksi-megadaksa-${today().replace(/-/g,'')}`);
+}
+function exportLaporanCSV(){
+  const bln=document.getElementById('lap-bulan').value||today().slice(0,7);
+  const list=transactions.filter(t=>t.tgl.startsWith(bln));
+  if(!list.length){showToast('Tidak ada data periode ini.','warn');return;}
+  dlCSV(list,`laporan-${bln}-megadaksa`);
+}
+function dlCSV(list,nama){
+  const h='Tanggal,Tipe,Kategori,Keterangan,Proyek,Referensi,Metode,Jumlah\n';
+  const r=list.map(t=>`${t.tgl},${t.tipe},"${t.kat}","${t.ket}","${t.proj||''}","${t.ref||''}","${t.metode||''}",${t.jml}`).join('\n');
+  const blob=new Blob(['\uFEFF'+h+r],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=nama+'.csv'; a.click();
+  showToast('CSV berhasil didownload!');
+}
+function importJSON(input){
+  const file=input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.transactions||!data.projects){showToast('Format file tidak valid.','warn');return;}
+      if(!confirm(`Import menggantikan semua data!\n• ${data.transactions.length} transaksi\n• ${data.projects.length} proyek\nLanjutkan?`))return;
+      transactions=data.transactions; projects=data.projects;
+      saveData(); updateProjOptions(); renderAll();
+      showToast(`Import berhasil: ${data.transactions.length} transaksi, ${data.projects.length} proyek.`);
+    }catch(e){showToast('Gagal membaca file backup.','warn');}
+  };
+  reader.readAsText(file); input.value='';
+}
+function resetAll(){
+  if(!confirm('PERINGATAN: Semua data dihapus permanen!\nSudah backup? Lanjutkan?'))return;
+  if(!confirm('Konfirmasi: Yakin hapus SEMUA data?'))return;
+  transactions=[];projects=[];saveData();updateProjOptions();renderAll();
+  showToast('Semua data dihapus.','warn');
+}
+
+// ─── NAVIGASI ───
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='backup')renderStats();
+  currentPage=1;
+}
+
+// close modal on overlay click
+['edit-modal','proj-modal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',function(e){if(e.target===this)closeModal(id);});
+});
+
+init();
+</script>
+</body>
+</html>
